@@ -1,0 +1,306 @@
+<Window x:Class="Mirrivo.Installer.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="MIRRIVO Setup"
+        Width="520" Height="480"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="Transparent"
+        WindowStartupLocation="CenterScreen"
+        ResizeMode="NoResize"
+        FontFamily="{StaticResource FontSans}">
+
+    <Window.Resources>
+        <!-- Apple Action Pill Button -->
+        <Style x:Key="ApplePrimaryButton" TargetType="Button">
+            <Setter Property="Background" Value="#0071E3" />
+            <Setter Property="Foreground" Value="#FFFFFF" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="FontSize" Value="13" />
+            <Setter Property="Height" Value="38" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="border"
+                                Background="{TemplateBinding Background}"
+                                CornerRadius="10"
+                                Padding="18,0">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="border" Property="Background" Value="#0077ED" />
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="border" Property="Background" Value="#005BB5" />
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="border" Property="Opacity" Value="0.4" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Red Destructive Button for Uninstall -->
+        <Style x:Key="AppleDangerButton" TargetType="Button" BasedOn="{StaticResource ApplePrimaryButton}">
+            <Setter Property="Background" Value="#FF3B30" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="border"
+                                Background="{TemplateBinding Background}"
+                                CornerRadius="10"
+                                Padding="18,0">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="border" Property="Background" Value="#E03126" />
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="border" Property="Background" Value="#B82218" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Secondary Button -->
+        <Style x:Key="AppleSecondaryButton" TargetType="Button">
+            <Setter Property="Background" Value="#E5E5EA" />
+            <Setter Property="Foreground" Value="#1C1C1E" />
+            <Setter Property="FontWeight" Value="Medium" />
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="Height" Value="32" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="border"
+                                Background="{TemplateBinding Background}"
+                                CornerRadius="8"
+                                Padding="12,0">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="border" Property="Background" Value="#D8D8DF" />
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="border" Property="Background" Value="#CECED2" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Apple Styled CheckBox -->
+        <Style x:Key="AppleCheckBox" TargetType="CheckBox">
+            <Setter Property="Foreground" Value="#1D1D1F" />
+            <Setter Property="FontSize" Value="12.5" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Margin" Value="0,4" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="CheckBox">
+                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                            <Border x:Name="CheckBorder"
+                                    Width="18" Height="18"
+                                    CornerRadius="5"
+                                    BorderBrush="#C7C7CC"
+                                    BorderThickness="1.5"
+                                    Background="#FFFFFF"
+                                    Margin="0,0,10,0"
+                                    VerticalAlignment="Center">
+                                <Path x:Name="CheckMark"
+                                      Data="M3,8 L6.5,12 L14,4"
+                                      Stroke="#FFFFFF"
+                                      StrokeThickness="2"
+                                      StrokeStartLineCap="Round"
+                                      StrokeEndLineCap="Round"
+                                      Visibility="Collapsed" />
+                            </Border>
+                            <ContentPresenter VerticalAlignment="Center" />
+                        </StackPanel>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsChecked" Value="True">
+                                <Setter TargetName="CheckBorder" Property="Background" Value="#0071E3" />
+                                <Setter TargetName="CheckBorder" Property="BorderBrush" Value="#0071E3" />
+                                <Setter TargetName="CheckMark" Property="Visibility" Value="Visible" />
+                            </Trigger>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="CheckBorder" Property="BorderBrush" Value="#0071E3" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+
+    <!-- Main Container Card with Subtle Apple Glass Shadow -->
+    <Border CornerRadius="16"
+            Background="#FFFFFF"
+            BorderBrush="#E5E5EA"
+            BorderThickness="1"
+            Margin="10">
+        <Border.Effect>
+            <DropShadowEffect BlurRadius="28" ShadowDepth="6" Direction="270" Color="#000000" Opacity="0.14" />
+        </Border.Effect>
+
+        <Grid>
+            <Grid.RowDefinitions>
+                <!-- Titlebar / Header -->
+                <RowDefinition Height="Auto" />
+                <!-- Content Area -->
+                <RowDefinition Height="*" />
+                <!-- Bottom Action Row -->
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+
+            <!-- Row 0: Window Header & Drag Bar -->
+            <Grid Grid.Row="0" Margin="18,14,18,6" MouseLeftButtonDown="TitleBar_MouseLeftButtonDown">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                    <Border Width="38" Height="38" CornerRadius="10" ClipToBounds="True" Background="#F2F2F7" Margin="0,0,12,0">
+                        <Image Source="Assets/app_icon.png" RenderOptions.BitmapScalingMode="HighQuality" />
+                    </Border>
+                    <StackPanel VerticalAlignment="Center">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="MIRRIVO" FontWeight="Bold" FontSize="15" Foreground="#1D1D1F" />
+                            <Border Background="#E8F2FF" CornerRadius="6" Padding="6,2" Margin="8,0,0,0">
+                                <TextBlock Text="v1.0.3" FontSize="10.5" FontWeight="SemiBold" Foreground="#0071E3" />
+                            </Border>
+                        </StackPanel>
+                        <TextBlock Text="Ultra-Fast Android Mirroring &amp; Dual Display" FontSize="11" Foreground="#86868B" Margin="0,2,0,0" />
+                    </StackPanel>
+                </StackPanel>
+
+                <!-- Close Button -->
+                <Button Grid.Column="1"
+                        Click="CloseButton_Click"
+                        Width="28" Height="28"
+                        Background="Transparent"
+                        BorderThickness="0"
+                        Cursor="Hand"
+                        VerticalAlignment="Top">
+                    <Button.Template>
+                        <ControlTemplate TargetType="Button">
+                            <Border x:Name="closeBdr" CornerRadius="14" Background="Transparent">
+                                <Path Data="M7,7 L13,13 M13,7 L7,13" Stroke="#86868B" StrokeThickness="1.5" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                            </Border>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter TargetName="closeBdr" Property="Background" Value="#F2F2F7" />
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Button.Template>
+                </Button>
+            </Grid>
+
+            <!-- Row 1: Dynamic Content Panels -->
+            <Grid Grid.Row="1" Margin="22,10,22,14">
+
+                <!-- 1. INSTALL CONFIG PANEL -->
+                <StackPanel x:Name="InstallConfigPanel" Visibility="Visible" VerticalAlignment="Center">
+                    <!-- Directory Picker -->
+                    <TextBlock Text="Installation Location" FontWeight="SemiBold" FontSize="12" Foreground="#3A3A3C" Margin="0,0,0,6" />
+                    <Grid Margin="0,0,0,16">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <Border Background="#F9F9FB" BorderBrush="#E5E5EA" BorderThickness="1" CornerRadius="8" Padding="10,6">
+                            <TextBox x:Name="TxtInstallPath"
+                                     BorderThickness="0"
+                                     Background="Transparent"
+                                     FontSize="11.5"
+                                     Foreground="#1D1D1F"
+                                     VerticalAlignment="Center" />
+                        </Border>
+                        <Button Grid.Column="1"
+                                Content="Browse..."
+                                Style="{StaticResource AppleSecondaryButton}"
+                                Click="BrowseButton_Click"
+                                Margin="8,0,0,0" />
+                    </Grid>
+
+                    <!-- Options Group (Requested by User) -->
+                    <Border Background="#F9F9FB" BorderBrush="#E5E5EA" BorderThickness="1" CornerRadius="12" Padding="16,12" Margin="0,0,0,8">
+                        <StackPanel>
+                            <TextBlock Text="Shortcuts &amp; Integration" FontWeight="SemiBold" FontSize="11.5" Foreground="#86868B" Margin="0,0,0,8" />
+                            <CheckBox x:Name="ChkDesktopShortcut" Content="Create Shortcut on Desktop" IsChecked="True" Style="{StaticResource AppleCheckBox}" />
+                            <CheckBox x:Name="ChkPinToTaskbar" Content="Pin to Windows Taskbar" IsChecked="True" Style="{StaticResource AppleCheckBox}" />
+                            <CheckBox x:Name="ChkStartMenu" Content="Add to Start Menu Programs" IsChecked="True" Style="{StaticResource AppleCheckBox}" />
+                            <CheckBox x:Name="ChkLaunchAfter" Content="Launch MIRRIVO after installation" IsChecked="True" Style="{StaticResource AppleCheckBox}" />
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+
+                <!-- 2. INSTALLING / PROGRESS PANEL -->
+                <StackPanel x:Name="ProgressPanel" Visibility="Collapsed" VerticalAlignment="Center" Margin="10,0">
+                    <TextBlock x:Name="TxtProgressStatus" Text="Extracting MIRRIVO files..." FontWeight="SemiBold" FontSize="13" Foreground="#1D1D1F" Margin="0,0,0,10" HorizontalAlignment="Center" />
+                    
+                    <ProgressBar x:Name="ProgressBar"
+                                 Height="8"
+                                 Minimum="0" Maximum="100" Value="15"
+                                 Foreground="#0071E3"
+                                 Background="#E5E5EA"
+                                 BorderThickness="0"
+                                 Margin="0,0,0,10" />
+
+                    <TextBlock x:Name="TxtProgressPercent" Text="15%" FontSize="11" Foreground="#86868B" HorizontalAlignment="Center" />
+                </StackPanel>
+
+                <!-- 3. COMPLETED PANEL -->
+                <StackPanel x:Name="CompletedPanel" Visibility="Collapsed" VerticalAlignment="Center" HorizontalAlignment="Center">
+                    <Border Width="56" Height="56" CornerRadius="28" Background="#E8F8EE" Margin="0,0,0,14" HorizontalAlignment="Center">
+                        <Path Data="M16,28 L24,36 L40,18" Stroke="#34C759" StrokeThickness="3.5" StrokeStartLineCap="Round" StrokeEndLineCap="Round" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                    </Border>
+                    <TextBlock Text="Installation Completed!" FontWeight="Bold" FontSize="18" Foreground="#1D1D1F" HorizontalAlignment="Center" Margin="0,0,0,6" />
+                    <TextBlock Text="MIRRIVO has been installed successfully on your PC." FontSize="12.5" Foreground="#86868B" HorizontalAlignment="Center" />
+                </StackPanel>
+
+                <!-- 4. UNINSTALL PANEL -->
+                <StackPanel x:Name="UninstallPanel" Visibility="Collapsed" VerticalAlignment="Center" HorizontalAlignment="Center" Margin="10,0">
+                    <Border Width="56" Height="56" CornerRadius="28" Background="#FFF1F0" Margin="0,0,0,14" HorizontalAlignment="Center">
+                        <Path Data="M20,18 L36,34 M36,18 L20,34" Stroke="#FF3B30" StrokeThickness="3.5" StrokeStartLineCap="Round" StrokeEndLineCap="Round" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                    </Border>
+                    <TextBlock Text="Uninstall MIRRIVO?" FontWeight="Bold" FontSize="18" Foreground="#1D1D1F" HorizontalAlignment="Center" Margin="0,0,0,6" />
+                    <TextBlock Text="This will remove MIRRIVO, its shortcuts, and all its components from this computer." TextWrapping="Wrap" TextAlignment="Center" FontSize="12" Foreground="#86868B" Margin="0,0,0,10" />
+                </StackPanel>
+
+            </Grid>
+
+            <!-- Row 2: Bottom Action Bar -->
+            <Border Grid.Row="2" Background="#FAFAFC" BorderBrush="#E5E5EA" BorderThickness="0,1,0,0" Padding="22,14" CornerRadius="0,0,16,16">
+                <Grid>
+                    <!-- Normal Install Actions -->
+                    <StackPanel x:Name="InstallButtons" Orientation="Horizontal" HorizontalAlignment="Right">
+                        <Button Content="Cancel" Style="{StaticResource AppleSecondaryButton}" Click="CloseButton_Click" Margin="0,0,10,0" />
+                        <Button x:Name="BtnInstall" Content="Install MIRRIVO" Style="{StaticResource ApplePrimaryButton}" Click="InstallButton_Click" />
+                    </StackPanel>
+
+                    <!-- Completed Action -->
+                    <Button x:Name="BtnFinish" Content="Finish" Style="{StaticResource ApplePrimaryButton}" Click="FinishButton_Click" HorizontalAlignment="Right" Visibility="Collapsed" Width="120" />
+
+                    <!-- Uninstall Actions -->
+                    <StackPanel x:Name="UninstallButtons" Orientation="Horizontal" HorizontalAlignment="Right" Visibility="Collapsed">
+                        <Button Content="Cancel" Style="{StaticResource AppleSecondaryButton}" Click="CloseButton_Click" Margin="0,0,10,0" />
+                        <Button x:Name="BtnUninstall" Content="Uninstall MIRRIVO" Style="{StaticResource AppleDangerButton}" Click="UninstallButton_Click" />
+                    </StackPanel>
+                </Grid>
+            </Border>
+        </Grid>
+    </Border>
+</Window>
