@@ -119,13 +119,13 @@
                 </StackPanel>
 
                 <!-- Help Info Tip -->
-                <Border Background="#121212" BorderBrush="{StaticResource BrushHairline}" BorderThickness="1" CornerRadius="6" Padding="12,10">
+                <Border Background="#F5F5F7" BorderBrush="{StaticResource BrushHairline}" BorderThickness="1" CornerRadius="10" Padding="12,10">
                     <TextBlock TextWrapping="Wrap"
                                FontFamily="{StaticResource FontSans}"
                                FontSize="12"
                                Foreground="{StaticResource BrushBody}"
                                LineHeight="18">
-                        <Run Text="Tip: " FontWeight="SemiBold" Foreground="#EDEDED" />
+                        <Run Text="Tip: " FontWeight="SemiBold" Foreground="{StaticResource BrushInk}" />
                         <Run x:Name="TxtHelpTip" Text="Phone me Developer Options > Wireless Debugging ON karein. Dono PC aur Phone same Wi-Fi pe hone chahiye." />
                     </TextBlock>
                 </Border>
