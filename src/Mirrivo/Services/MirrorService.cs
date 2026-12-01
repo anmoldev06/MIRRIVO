@@ -182,7 +182,7 @@ public class MirrorService
         var argsList = new List<string>
         {
             $"-s {device.Serial}",
-            $"--window-title \"MIRRIVO // {device.Model}\"",
+            $"--window-title \"Mirro // {device.Model}\"",
             "--print-fps" // Always print FPS stream stats so we can display real-time FPS
         };
 
@@ -435,7 +435,7 @@ public class MirrorService
             OnPhoneLockStateChanged?.Invoke(device.Serial, false);
         }
 
-        string title = $"MIRRIVO // {displayName} (Dual Display)";
+        string title = $"Mirro // {displayName} (Dual Display)";
         var argsList = new List<string>
         {
             $"-s {device.Serial}",

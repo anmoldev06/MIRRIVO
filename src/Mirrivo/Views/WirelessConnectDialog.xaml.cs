@@ -54,7 +54,7 @@ public partial class WirelessConnectDialog : Window
         string ip = TxtIpAddress.Text.Trim();
         if (string.IsNullOrWhiteSpace(ip) || !int.TryParse(TxtPort.Text.Trim(), out int port))
         {
-            MessageBox.Show("Please enter a valid IP address and Port.", "MIRRIVO", MessageBoxButton.OK, MessageBoxImage.Warning);
+            MessageBox.Show("Please enter a valid IP address and Port.", "Mirro", MessageBoxButton.OK, MessageBoxImage.Warning);
             return;
         }
 
@@ -66,7 +66,7 @@ public partial class WirelessConnectDialog : Window
             string code = TxtPairCode.Text.Trim();
             if (string.IsNullOrWhiteSpace(code) || code.Length < 6)
             {
-                MessageBox.Show("Please enter the 6-digit pairing code.", "MIRRIVO", MessageBoxButton.OK, MessageBoxImage.Warning);
+                MessageBox.Show("Please enter the 6-digit pairing code.", "Mirro", MessageBoxButton.OK, MessageBoxImage.Warning);
                 BtnConnect.IsEnabled = true;
                 BtnConnect.Content = "Pair & Connect";
                 return;
@@ -75,7 +75,7 @@ public partial class WirelessConnectDialog : Window
             var (pairSuccess, pairMsg) = await AdbService.Instance.PairWirelessAsync(ip, port, code);
             if (!pairSuccess)
             {
-                MessageBox.Show($"Pairing failed: {pairMsg}", "MIRRIVO", MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show($"Pairing failed: {pairMsg}", "Mirro", MessageBoxButton.OK, MessageBoxImage.Error);
                 BtnConnect.IsEnabled = true;
                 BtnConnect.Content = "Pair & Connect";
                 return;
@@ -89,7 +89,7 @@ public partial class WirelessConnectDialog : Window
             var (connSuccess, connMsg) = await AdbService.Instance.ConnectWirelessAsync(ip, port);
             if (!connSuccess)
             {
-                MessageBox.Show($"Connection failed: {connMsg}", "MIRRIVO", MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show($"Connection failed: {connMsg}", "Mirro", MessageBoxButton.OK, MessageBoxImage.Error);
                 BtnConnect.IsEnabled = true;
                 BtnConnect.Content = "Connect Device";
                 return;

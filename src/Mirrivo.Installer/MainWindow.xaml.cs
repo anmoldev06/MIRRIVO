@@ -58,7 +58,7 @@ public partial class MainWindow : Window
 
         if (dialog.ShowDialog() == true)
         {
-            TxtInstallPath.Text = Path.Combine(dialog.FolderName, "Mirrivo");
+            TxtInstallPath.Text = Path.Combine(dialog.FolderName, "Mirro");
         }
     }
 
@@ -67,7 +67,7 @@ public partial class MainWindow : Window
         string installDir = TxtInstallPath.Text.Trim();
         if (string.IsNullOrWhiteSpace(installDir))
         {
-            MessageBox.Show("Please specify a valid installation folder.", "MIRRIVO Setup", MessageBoxButton.OK, MessageBoxImage.Warning);
+            MessageBox.Show("Please specify a valid installation folder.", "Mirro Setup", MessageBoxButton.OK, MessageBoxImage.Warning);
             return;
         }
 
@@ -103,7 +103,7 @@ public partial class MainWindow : Window
         }
         catch (Exception ex)
         {
-            MessageBox.Show($"Installation failed: {ex.Message}", "MIRRIVO Setup Error", MessageBoxButton.OK, MessageBoxImage.Error);
+            MessageBox.Show($"Installation failed: {ex.Message}", "Mirro Setup Error", MessageBoxButton.OK, MessageBoxImage.Error);
             InstallConfigPanel.Visibility = Visibility.Visible;
             InstallButtons.Visibility = Visibility.Visible;
             ProgressPanel.Visibility = Visibility.Visible;
@@ -126,12 +126,12 @@ public partial class MainWindow : Window
         try
         {
             await InstallManager.UninstallAsync(progress);
-            MessageBox.Show("MIRRIVO has been completely removed from your PC.", "MIRRIVO Uninstalled", MessageBoxButton.OK, MessageBoxImage.Information);
+            MessageBox.Show("Mirro has been completely removed from your PC.", "Mirro Uninstalled", MessageBoxButton.OK, MessageBoxImage.Information);
             Close();
         }
         catch (Exception ex)
         {
-            MessageBox.Show($"Uninstall failed: {ex.Message}", "MIRRIVO Uninstall Error", MessageBoxButton.OK, MessageBoxImage.Error);
+            MessageBox.Show($"Uninstall failed: {ex.Message}", "Mirro Uninstall Error", MessageBoxButton.OK, MessageBoxImage.Error);
             Close();
         }
     }

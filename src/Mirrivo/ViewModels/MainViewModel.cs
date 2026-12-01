@@ -199,7 +199,7 @@ public partial class MainViewModel : ObservableObject
     {
         if (SelectedDevice == null)
         {
-            MessageBox.Show("Please connect and select an Android phone first.", "MIRRIVO // Apps Manager", MessageBoxButton.OK, MessageBoxImage.Information);
+            MessageBox.Show("Please connect and select an Android phone first.", "Mirro // Apps Manager", MessageBoxButton.OK, MessageBoxImage.Information);
             return;
         }
 
@@ -275,7 +275,7 @@ public partial class MainViewModel : ObservableObject
         if (app == null) return;
         if (SelectedDevice == null)
         {
-            MessageBox.Show("Please connect and select an Android phone first.", "MIRRIVO // Dual Display", MessageBoxButton.OK, MessageBoxImage.Information);
+            MessageBox.Show("Please connect and select an Android phone first.", "Mirro // Dual Display", MessageBoxButton.OK, MessageBoxImage.Information);
             return;
         }
 
@@ -297,7 +297,7 @@ public partial class MainViewModel : ObservableObject
         else
         {
             StatusText = $"Failed to start {app.DisplayName} in Dual Display";
-            MessageBox.Show($"Could not start {app.DisplayName} in Dual Display.\nEnsure device is running Android 10 or newer.", "MIRRIVO // Dual Display", MessageBoxButton.OK, MessageBoxImage.Warning);
+            MessageBox.Show($"Could not start {app.DisplayName} in Dual Display.\nEnsure device is running Android 10 or newer.", "Mirro // Dual Display", MessageBoxButton.OK, MessageBoxImage.Warning);
         }
     }
 
@@ -314,7 +314,7 @@ public partial class MainViewModel : ObservableObject
     {
         if (app == null || SelectedDevice == null) return;
 
-        var confirm = MessageBox.Show($"Are you sure you want to uninstall '{app.DisplayName}' from your phone?\n\nPackage: {app.PackageName}", "MIRRIVO // Uninstall App", MessageBoxButton.YesNo, MessageBoxImage.Warning);
+        var confirm = MessageBox.Show($"Are you sure you want to uninstall '{app.DisplayName}' from your phone?\n\nPackage: {app.PackageName}", "Mirro // Uninstall App", MessageBoxButton.YesNo, MessageBoxImage.Warning);
         if (confirm != MessageBoxResult.Yes) return;
 
         var (ok, msg) = await _adb.UninstallAppAsync(SelectedDevice.Serial, app.PackageName);
@@ -322,11 +322,11 @@ public partial class MainViewModel : ObservableObject
         {
             InstalledApps.Remove(app);
             ApplyAppsFilter();
-            MessageBox.Show($"'{app.DisplayName}' was successfully uninstalled from your phone.", "MIRRIVO // Uninstalled", MessageBoxButton.OK, MessageBoxImage.Information);
+            MessageBox.Show($"'{app.DisplayName}' was successfully uninstalled from your phone.", "Mirro // Uninstalled", MessageBoxButton.OK, MessageBoxImage.Information);
         }
         else
         {
-            MessageBox.Show($"Failed to uninstall: {msg}", "MIRRIVO // Error", MessageBoxButton.OK, MessageBoxImage.Error);
+            MessageBox.Show($"Failed to uninstall: {msg}", "Mirro // Error", MessageBoxButton.OK, MessageBoxImage.Error);
         }
     }
 
@@ -335,17 +335,17 @@ public partial class MainViewModel : ObservableObject
     {
         if (app == null || SelectedDevice == null) return;
 
-        var confirm = MessageBox.Show($"Clear all data and cache for '{app.DisplayName}'?\n(This will reset the app as if freshly installed)", "MIRRIVO // Clear App Data", MessageBoxButton.YesNo, MessageBoxImage.Question);
+        var confirm = MessageBox.Show($"Clear all data and cache for '{app.DisplayName}'?\n(This will reset the app as if freshly installed)", "Mirro // Clear App Data", MessageBoxButton.YesNo, MessageBoxImage.Question);
         if (confirm != MessageBoxResult.Yes) return;
 
         var (ok, msg) = await _adb.ClearAppDataAsync(SelectedDevice.Serial, app.PackageName);
         if (ok)
         {
-            MessageBox.Show($"Data and cache cleared for '{app.DisplayName}'.", "MIRRIVO // Cleared", MessageBoxButton.OK, MessageBoxImage.Information);
+            MessageBox.Show($"Data and cache cleared for '{app.DisplayName}'.", "Mirro // Cleared", MessageBoxButton.OK, MessageBoxImage.Information);
         }
         else
         {
-            MessageBox.Show($"Failed: {msg}", "MIRRIVO // Error", MessageBoxButton.OK, MessageBoxImage.Error);
+            MessageBox.Show($"Failed: {msg}", "Mirro // Error", MessageBoxButton.OK, MessageBoxImage.Error);
         }
     }
 
@@ -361,7 +361,7 @@ public partial class MainViewModel : ObservableObject
     public void ShowAppDetails(AppItem? app)
     {
         if (app == null) return;
-        MessageBox.Show($"Application Details:\n\nName: {app.DisplayName}\nPackage: {app.PackageName}\nCategory: {app.Category}\nType: {(app.IsSystemApp ? "System Application" : "User Installed Application")}", "MIRRIVO // App Info", MessageBoxButton.OK, MessageBoxImage.Information);
+        MessageBox.Show($"Application Details:\n\nName: {app.DisplayName}\nPackage: {app.PackageName}\nCategory: {app.Category}\nType: {(app.IsSystemApp ? "System Application" : "User Installed Application")}", "Mirro // App Info", MessageBoxButton.OK, MessageBoxImage.Information);
     }
 
     // Upload & File Sharing Live Progress State
@@ -681,7 +681,9 @@ public partial class MainViewModel : ObservableObject
         OnPropertyChanged(nameof(SelectedDevice));
         OnPropertyChanged(nameof(HasSelectedDevice));
         OnPropertyChanged(nameof(HasWirelessDevice));
+        OnPropertyChanged(nameof(HasUsbDevice));
         OnPropertyChanged(nameof(ConnectedWirelessDevice));
+        OnPropertyChanged(nameof(ConnectedUsbDevice));
         OnPropertyChanged(nameof(DetailedDevicesSummary));
         OnPropertyChanged(nameof(IsMirroringActive));
         OnPropertyChanged(nameof(MirrorButtonText));
@@ -841,7 +843,7 @@ public partial class MainViewModel : ObservableObject
         var target = device ?? SelectedDevice;
         if (target == null)
         {
-            MessageBox.Show("Please connect and select an Android device first.", "MIRRIVO", MessageBoxButton.OK, MessageBoxImage.Information);
+            MessageBox.Show("Please connect and select an Android device first.", "Mirro", MessageBoxButton.OK, MessageBoxImage.Information);
             return;
         }
 
@@ -855,7 +857,7 @@ public partial class MainViewModel : ObservableObject
 
         if (target.Status == DeviceConnectionStatus.Unauthorized)
         {
-            MessageBox.Show("Device is unauthorized. Please unlock phone and tap 'Allow USB debugging'.", "MIRRIVO", MessageBoxButton.OK, MessageBoxImage.Warning);
+            MessageBox.Show("Device is unauthorized. Please unlock phone and tap 'Allow USB debugging'.", "Mirro", MessageBoxButton.OK, MessageBoxImage.Warning);
             return;
         }
 
@@ -891,7 +893,7 @@ public partial class MainViewModel : ObservableObject
             StatusText = "Switching device to USB mode...";
             var (ok, msg) = await _adb.SwitchToUsbAsync(target.Serial);
             IsBusy = false;
-            MessageBox.Show(msg, "MIRRIVO // USB Mode", MessageBoxButton.OK, MessageBoxImage.Information);
+            MessageBox.Show(msg, "Mirro // USB Mode", MessageBoxButton.OK, MessageBoxImage.Information);
             await RefreshDevicesAsync();
         }
         else
@@ -903,12 +905,12 @@ public partial class MainViewModel : ObservableObject
 
             if (ok)
             {
-                MessageBox.Show(msg, "MIRRIVO // Wireless Ready", MessageBoxButton.OK, MessageBoxImage.Information);
+                MessageBox.Show(msg, "Mirro // Wireless Ready", MessageBoxButton.OK, MessageBoxImage.Information);
                 await RefreshDevicesAsync();
             }
             else
             {
-                MessageBox.Show(msg, "MIRRIVO // Wireless Switch Error", MessageBoxButton.OK, MessageBoxImage.Warning);
+                MessageBox.Show(msg, "Mirro // Wireless Switch Error", MessageBoxButton.OK, MessageBoxImage.Warning);
             }
         }
     }
@@ -1020,7 +1022,17 @@ public partial class MainViewModel : ObservableObject
     }
 
     public bool HasWirelessDevice => Devices.Any(d => d.IsWireless);
+    public bool HasUsbDevice => Devices.Any(d => !d.IsWireless);
     public DeviceItem? ConnectedWirelessDevice => Devices.FirstOrDefault(d => d.IsWireless);
+    public DeviceItem? ConnectedUsbDevice => Devices.FirstOrDefault(d => !d.IsWireless);
+
+    [RelayCommand]
+    public async Task ConvertUsbToWirelessAsync()
+    {
+        var usbDev = ConnectedUsbDevice;
+        if (usbDev == null) return;
+        await SwitchModeAsync(usbDev);
+    }
 
     [RelayCommand]
     public async Task DisconnectWirelessAsync(string? address = null)
@@ -1050,7 +1062,9 @@ public partial class MainViewModel : ObservableObject
             StatusText = WirelessStatusMessage;
             await RefreshDevicesAsync();
             OnPropertyChanged(nameof(HasWirelessDevice));
+            OnPropertyChanged(nameof(HasUsbDevice));
             OnPropertyChanged(nameof(ConnectedWirelessDevice));
+            OnPropertyChanged(nameof(ConnectedUsbDevice));
         }
         catch (Exception ex)
         {
@@ -1085,11 +1099,11 @@ public partial class MainViewModel : ObservableObject
         if (usbDev != null)
         {
             SelectedDevice = usbDev;
-            MessageBox.Show($"USB device detected: {usbDev.Model} ({usbDev.Serial})\nReady for mirroring!", "MIRRIVO // USB Connected", MessageBoxButton.OK, MessageBoxImage.Information);
+            MessageBox.Show($"USB device detected: {usbDev.Model} ({usbDev.Serial})\nReady for mirroring!", "Mirro // USB Connected", MessageBoxButton.OK, MessageBoxImage.Information);
         }
         else
         {
-            MessageBox.Show("USB Connection Instructions:\n\n1. Connect phone to PC using a USB data cable.\n2. On your phone: Settings > Developer Options > enable 'USB Debugging'.\n3. Tap 'Allow / Always allow from this computer' on your phone.\n\nThen click Refresh!", "MIRRIVO // Connect via USB", MessageBoxButton.OK, MessageBoxImage.Information);
+            MessageBox.Show("USB Connection Instructions:\n\n1. Connect phone to PC using a USB data cable.\n2. On your phone: Settings > Developer Options > enable 'USB Debugging'.\n3. Tap 'Allow / Always allow from this computer' on your phone.\n\nThen click Refresh!", "Mirro // Connect via USB", MessageBoxButton.OK, MessageBoxImage.Information);
         }
     }
 
@@ -1120,7 +1134,7 @@ public partial class MainViewModel : ObservableObject
     {
         if (SelectedDevice == null)
         {
-            MessageBox.Show("Select a device first.", "MIRRIVO", MessageBoxButton.OK, MessageBoxImage.Information);
+            MessageBox.Show("Select a device first.", "Mirro", MessageBoxButton.OK, MessageBoxImage.Information);
             return;
         }
 
@@ -1129,12 +1143,12 @@ public partial class MainViewModel : ObservableObject
         if (ok)
         {
             StatusText = "Screenshot saved!";
-            MessageBox.Show($"Screenshot saved successfully:\n{path}", "MIRRIVO", MessageBoxButton.OK, MessageBoxImage.Information);
+            MessageBox.Show($"Screenshot saved successfully:\n{path}", "Mirro", MessageBoxButton.OK, MessageBoxImage.Information);
         }
         else
         {
             StatusText = "Screenshot failed";
-            MessageBox.Show($"Screenshot failed: {path}", "MIRRIVO", MessageBoxButton.OK, MessageBoxImage.Error);
+            MessageBox.Show($"Screenshot failed: {path}", "Mirro", MessageBoxButton.OK, MessageBoxImage.Error);
         }
     }
 
@@ -1143,7 +1157,7 @@ public partial class MainViewModel : ObservableObject
     {
         if (SelectedDevice == null)
         {
-            MessageBox.Show("Please connect and select an Android phone first.", "MIRRIVO // Recording", MessageBoxButton.OK, MessageBoxImage.Information);
+            MessageBox.Show("Please connect and select an Android phone first.", "Mirro // Recording", MessageBoxButton.OK, MessageBoxImage.Information);
             return;
         }
 
@@ -1161,10 +1175,10 @@ public partial class MainViewModel : ObservableObject
     {
         if (SelectedDevice == null) return;
 
-        string videosFolder = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.MyVideos), "MIRRIVO");
+        string videosFolder = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.MyVideos), "Mirro");
         Directory.CreateDirectory(videosFolder);
 
-        string fileName = $"MIRRIVO_Recording_{DateTime.Now:yyyyMMdd_HHmmss}.mp4";
+        string fileName = $"Mirro_Recording_{DateTime.Now:yyyyMMdd_HHmmss}.mp4";
         string filePath = Path.Combine(videosFolder, fileName);
         LastRecordingPath = filePath;
 
@@ -1252,7 +1266,7 @@ public partial class MainViewModel : ObservableObject
                 Log($"[Recording] Saved recording to: {LastRecordingPath} ({sizeMb:F2} MB)", LogLevel.Success);
                 StatusText = $"Recording saved: {Path.GetFileName(LastRecordingPath)} ({sizeMb:F1} MB)";
 
-                var res = MessageBox.Show($"Recording saved successfully!\n\nFile: {Path.GetFileName(LastRecordingPath)}\nSize: {sizeMb:F2} MB\n\nLocation:\n{LastRecordingPath}\n\nWould you like to open the recording folder?", "MIRRIVO // Recording Saved", MessageBoxButton.YesNo, MessageBoxImage.Information);
+                var res = MessageBox.Show($"Recording saved successfully!\n\nFile: {Path.GetFileName(LastRecordingPath)}\nSize: {sizeMb:F2} MB\n\nLocation:\n{LastRecordingPath}\n\nWould you like to open the recording folder?", "Mirro // Recording Saved", MessageBoxButton.YesNo, MessageBoxImage.Information);
                 if (res == MessageBoxResult.Yes)
                 {
                     OpenRecordingsFolder();
@@ -1270,7 +1284,7 @@ public partial class MainViewModel : ObservableObject
     {
         try
         {
-            string videosFolder = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.MyVideos), "MIRRIVO");
+            string videosFolder = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.MyVideos), "Mirro");
             Directory.CreateDirectory(videosFolder);
             Process.Start(new ProcessStartInfo
             {
@@ -1309,7 +1323,7 @@ public partial class MainViewModel : ObservableObject
     {
         if (SelectedDevice == null)
         {
-            MessageBox.Show("Please connect a device first.", "MIRRIVO", MessageBoxButton.OK, MessageBoxImage.Information);
+            MessageBox.Show("Please connect a device first.", "Mirro", MessageBoxButton.OK, MessageBoxImage.Information);
             return;
         }
 
@@ -1404,7 +1418,7 @@ public partial class MainViewModel : ObservableObject
     {
         if (SelectedDevice == null)
         {
-            MessageBox.Show("Please connect and select an Android device first.", "MIRRIVO", MessageBoxButton.OK, MessageBoxImage.Information);
+            MessageBox.Show("Please connect and select an Android device first.", "Mirro", MessageBoxButton.OK, MessageBoxImage.Information);
             return;
         }
 
@@ -1447,7 +1461,7 @@ public partial class MainViewModel : ObservableObject
     public async Task CheckForUpdatesAsync()
     {
         StatusText = "Checking for updates...";
-        Log("Querying GitHub for latest MIRRIVO release...", LogLevel.Info);
+        Log("Querying GitHub for latest Mirro release...", LogLevel.Info);
 
         var info = await UpdateService.Instance.CheckForUpdateAsync();
         AvailableUpdate = info;
@@ -1457,7 +1471,7 @@ public partial class MainViewModel : ObservableObject
         OnPropertyChanged(nameof(VersionBadgeBackground));
         OnPropertyChanged(nameof(VersionBadgeForeground));
 
-        StatusText = info.HasUpdate ? $"Update available: v{info.LatestVersion}" : "MIRRIVO is up to date";
+        StatusText = info.HasUpdate ? $"Update available: v{info.LatestVersion}" : "Mirro is up to date";
 
         var dialog = new UpdateDialog(info)
         {
@@ -1470,7 +1484,7 @@ public partial class MainViewModel : ObservableObject
     {
         if (SelectedDevice == null)
         {
-            MessageBox.Show("Please connect and select an active phone first.", "MIRRIVO", MessageBoxButton.OK, MessageBoxImage.Warning);
+            MessageBox.Show("Please connect and select an active phone first.", "Mirro", MessageBoxButton.OK, MessageBoxImage.Warning);
             return;
         }
 
@@ -1490,7 +1504,7 @@ public partial class MainViewModel : ObservableObject
                 UploadProgressPercent = 0;
                 UploadStatusDetails = "Starting transfer...";
                 bool isMedia = AdbService.IsMediaFile(file);
-                UploadDestination = isMedia ? "DCIM/Mirrivo Shared" : "Downloads";
+                UploadDestination = isMedia ? "DCIM/Mirro Shared" : "Downloads";
 
                 var progress = new Progress<(double Percent, long TransferredBytes, long TotalBytes, string Speed)>(p =>
                 {

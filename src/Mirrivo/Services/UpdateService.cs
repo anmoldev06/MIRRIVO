@@ -13,7 +13,7 @@ namespace Mirrivo.Services;
 public class UpdateInfo
 {
     public bool HasUpdate { get; set; }
-    public string CurrentVersion { get; set; } = "1.0.3";
+    public string CurrentVersion { get; set; } = "1.0.4";
     public string LatestVersion { get; set; } = string.Empty;
     public string ReleaseTitle { get; set; } = string.Empty;
     public string ReleaseNotes { get; set; } = string.Empty;
@@ -27,8 +27,8 @@ public class UpdateService
     private static readonly Lazy<UpdateService> _instance = new(() => new UpdateService());
     public static UpdateService Instance => _instance.Value;
 
-    public const string CurrentVersionString = "1.0.3";
-    public static readonly Version CurrentVersion = new(1, 0, 3);
+    public const string CurrentVersionString = "1.0.4";
+    public static readonly Version CurrentVersion = new(1, 0, 4);
     public const string GitHubRepo = "anmoldev06/MIRRIVO";
 
     private readonly HttpClient _httpClient;
@@ -36,7 +36,7 @@ public class UpdateService
     public UpdateService()
     {
         _httpClient = new HttpClient();
-        _httpClient.DefaultRequestHeaders.UserAgent.Add(new ProductInfoHeaderValue("Mirrivo-App", CurrentVersionString));
+        _httpClient.DefaultRequestHeaders.UserAgent.Add(new ProductInfoHeaderValue("Mirro-App", CurrentVersionString));
         _httpClient.Timeout = TimeSpan.FromSeconds(30);
     }
 
@@ -77,18 +77,40 @@ public class UpdateService
             info.ReleaseNotes = body;
             info.HtmlUrl = htmlUrl;
 
-            // Search for downloadable .exe asset
+            // Search for downloadable portable .exe asset (skip Setup/Installer .exe if portable .exe is available)
             if (root.TryGetProperty("assets", out var assets) && assets.ValueKind == JsonValueKind.Array)
             {
+                string fallbackUrl = "";
+                long fallbackSize = 0;
+
                 foreach (var asset in assets.EnumerateArray())
                 {
                     string assetName = asset.TryGetProperty("name", out var aName) ? aName.GetString() ?? "" : "";
                     if (assetName.EndsWith(".exe", StringComparison.OrdinalIgnoreCase))
                     {
-                        info.DownloadUrl = asset.TryGetProperty("browser_download_url", out var dlProp) ? dlProp.GetString() ?? "" : "";
-                        info.AssetSize = asset.TryGetProperty("size", out var sizeProp) ? sizeProp.GetInt64() : 0;
-                        break;
+                        string dlUrl = asset.TryGetProperty("browser_download_url", out var dlProp) ? dlProp.GetString() ?? "" : "";
+                        long dlSize = asset.TryGetProperty("size", out var sizeProp) ? sizeProp.GetInt64() : 0;
+
+                        if (!assetName.Contains("Setup", StringComparison.OrdinalIgnoreCase) &&
+                            !assetName.Contains("Installer", StringComparison.OrdinalIgnoreCase))
+                        {
+                            info.DownloadUrl = dlUrl;
+                            info.AssetSize = dlSize;
+                            break;
+                        }
+
+                        if (string.IsNullOrEmpty(fallbackUrl))
+                        {
+                            fallbackUrl = dlUrl;
+                            fallbackSize = dlSize;
+                        }
                     }
+                }
+
+                if (string.IsNullOrEmpty(info.DownloadUrl) && !string.IsNullOrEmpty(fallbackUrl))
+                {
+                    info.DownloadUrl = fallbackUrl;
+                    info.AssetSize = fallbackSize;
                 }
             }
 
@@ -122,11 +144,11 @@ public class UpdateService
             throw new ArgumentException("Download URL cannot be empty.", nameof(downloadUrl));
 
         string currentExe = Environment.ProcessPath ?? Process.GetCurrentProcess().MainModule?.FileName
-            ?? Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Mirrivo.exe");
+            ?? Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Mirro.exe");
 
-        string updateDir = Path.Combine(Path.GetTempPath(), "Mirrivo_Update");
+        string updateDir = Path.Combine(Path.GetTempPath(), "Mirro_Update");
         Directory.CreateDirectory(updateDir);
-        string tempExe = Path.Combine(updateDir, "Mirrivo_New.exe");
+        string tempExe = Path.Combine(updateDir, "Mirro_New.exe");
         string updaterBat = Path.Combine(updateDir, "updater.bat");
 
         // 1. Download file with progress reporting
@@ -159,8 +181,8 @@ public class UpdateService
         int currentPid = Process.GetCurrentProcess().Id;
         string batContent = $@"@echo off
 chcp 65001 > nul
-title MIRRIVO OTA Updater
-echo Updating MIRRIVO to the latest version...
+title Mirro OTA Updater
+echo Updating Mirro to the latest version...
 timeout /t 1 /nobreak > nul
 
 set RETRIES=0
@@ -176,7 +198,7 @@ if %RETRIES% geq 30 goto error
 goto loop
 
 :success
-echo Launching updated MIRRIVO...
+echo Launching updated Mirro...
 start """" ""{currentExe}""
 del ""%~f0""
 exit

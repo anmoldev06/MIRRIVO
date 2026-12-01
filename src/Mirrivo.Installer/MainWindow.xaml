@@ -1,7 +1,7 @@
 <Window x:Class="Mirrivo.Installer.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="MIRRIVO Setup"
+        Title="Mirro Setup"
         Width="520" Height="480"
         WindowStyle="None"
         AllowsTransparency="True"
@@ -176,9 +176,9 @@
                     </Border>
                     <StackPanel VerticalAlignment="Center">
                         <StackPanel Orientation="Horizontal">
-                            <TextBlock Text="MIRRIVO" FontWeight="Bold" FontSize="15" Foreground="#1D1D1F" />
+                            <TextBlock Text="MIRRO" FontWeight="Bold" FontSize="15" Foreground="#1D1D1F" />
                             <Border Background="#E8F2FF" CornerRadius="6" Padding="6,2" Margin="8,0,0,0">
-                                <TextBlock Text="v1.0.3" FontSize="10.5" FontWeight="SemiBold" Foreground="#0071E3" />
+                                <TextBlock Text="v1.0.4" FontSize="10.5" FontWeight="SemiBold" Foreground="#0071E3" />
                             </Border>
                         </StackPanel>
                         <TextBlock Text="Ultra-Fast Android Mirroring &amp; Dual Display" FontSize="11" Foreground="#86868B" Margin="0,2,0,0" />
@@ -242,14 +242,14 @@
                             <CheckBox x:Name="ChkDesktopShortcut" Content="Create Shortcut on Desktop" IsChecked="True" Style="{StaticResource AppleCheckBox}" />
                             <CheckBox x:Name="ChkPinToTaskbar" Content="Pin to Windows Taskbar" IsChecked="True" Style="{StaticResource AppleCheckBox}" />
                             <CheckBox x:Name="ChkStartMenu" Content="Add to Start Menu Programs" IsChecked="True" Style="{StaticResource AppleCheckBox}" />
-                            <CheckBox x:Name="ChkLaunchAfter" Content="Launch MIRRIVO after installation" IsChecked="True" Style="{StaticResource AppleCheckBox}" />
+                            <CheckBox x:Name="ChkLaunchAfter" Content="Launch Mirro after installation" IsChecked="True" Style="{StaticResource AppleCheckBox}" />
                         </StackPanel>
                     </Border>
                 </StackPanel>
 
                 <!-- 2. INSTALLING / PROGRESS PANEL -->
                 <StackPanel x:Name="ProgressPanel" Visibility="Collapsed" VerticalAlignment="Center" Margin="10,0">
-                    <TextBlock x:Name="TxtProgressStatus" Text="Extracting MIRRIVO files..." FontWeight="SemiBold" FontSize="13" Foreground="#1D1D1F" Margin="0,0,0,10" HorizontalAlignment="Center" />
+                    <TextBlock x:Name="TxtProgressStatus" Text="Extracting Mirro files..." FontWeight="SemiBold" FontSize="13" Foreground="#1D1D1F" Margin="0,0,0,10" HorizontalAlignment="Center" />
                     
                     <ProgressBar x:Name="ProgressBar"
                                  Height="8"
@@ -268,7 +268,7 @@
                         <Path Data="M16,28 L24,36 L40,18" Stroke="#34C759" StrokeThickness="3.5" StrokeStartLineCap="Round" StrokeEndLineCap="Round" HorizontalAlignment="Center" VerticalAlignment="Center" />
                     </Border>
                     <TextBlock Text="Installation Completed!" FontWeight="Bold" FontSize="18" Foreground="#1D1D1F" HorizontalAlignment="Center" Margin="0,0,0,6" />
-                    <TextBlock Text="MIRRIVO has been installed successfully on your PC." FontSize="12.5" Foreground="#86868B" HorizontalAlignment="Center" />
+                    <TextBlock Text="Mirro has been installed successfully on your PC." FontSize="12.5" Foreground="#86868B" HorizontalAlignment="Center" />
                 </StackPanel>
 
                 <!-- 4. UNINSTALL PANEL -->
@@ -276,8 +276,8 @@
                     <Border Width="56" Height="56" CornerRadius="28" Background="#FFF1F0" Margin="0,0,0,14" HorizontalAlignment="Center">
                         <Path Data="M20,18 L36,34 M36,18 L20,34" Stroke="#FF3B30" StrokeThickness="3.5" StrokeStartLineCap="Round" StrokeEndLineCap="Round" HorizontalAlignment="Center" VerticalAlignment="Center" />
                     </Border>
-                    <TextBlock Text="Uninstall MIRRIVO?" FontWeight="Bold" FontSize="18" Foreground="#1D1D1F" HorizontalAlignment="Center" Margin="0,0,0,6" />
-                    <TextBlock Text="This will remove MIRRIVO, its shortcuts, and all its components from this computer." TextWrapping="Wrap" TextAlignment="Center" FontSize="12" Foreground="#86868B" Margin="0,0,0,10" />
+                    <TextBlock Text="Uninstall Mirro?" FontWeight="Bold" FontSize="18" Foreground="#1D1D1F" HorizontalAlignment="Center" Margin="0,0,0,6" />
+                    <TextBlock Text="This will remove Mirro, its shortcuts, and all its components from this computer." TextWrapping="Wrap" TextAlignment="Center" FontSize="12" Foreground="#86868B" Margin="0,0,0,10" />
                 </StackPanel>
 
             </Grid>
@@ -288,7 +288,7 @@
                     <!-- Normal Install Actions -->
                     <StackPanel x:Name="InstallButtons" Orientation="Horizontal" HorizontalAlignment="Right">
                         <Button Content="Cancel" Style="{StaticResource AppleSecondaryButton}" Click="CloseButton_Click" Margin="0,0,10,0" />
-                        <Button x:Name="BtnInstall" Content="Install MIRRIVO" Style="{StaticResource ApplePrimaryButton}" Click="InstallButton_Click" />
+                        <Button x:Name="BtnInstall" Content="Install Mirro" Style="{StaticResource ApplePrimaryButton}" Click="InstallButton_Click" />
                     </StackPanel>
 
                     <!-- Completed Action -->
@@ -297,7 +297,7 @@
                     <!-- Uninstall Actions -->
                     <StackPanel x:Name="UninstallButtons" Orientation="Horizontal" HorizontalAlignment="Right" Visibility="Collapsed">
                         <Button Content="Cancel" Style="{StaticResource AppleSecondaryButton}" Click="CloseButton_Click" Margin="0,0,10,0" />
-                        <Button x:Name="BtnUninstall" Content="Uninstall MIRRIVO" Style="{StaticResource AppleDangerButton}" Click="UninstallButton_Click" />
+                        <Button x:Name="BtnUninstall" Content="Uninstall Mirro" Style="{StaticResource AppleDangerButton}" Click="UninstallButton_Click" />
                     </StackPanel>
                 </Grid>
             </Border>

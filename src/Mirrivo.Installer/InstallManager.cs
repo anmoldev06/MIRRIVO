@@ -8,32 +8,35 @@ namespace Mirrivo.Installer;
 
 public static class InstallManager
 {
-    public const string AppVersion = "1.0.3";
-    public const string AppName = "MIRRIVO";
+    public const string AppVersion = "1.0.4";
+    public const string AppName = "Mirro";
 
     public static string GetDefaultInstallDir()
     {
-        return Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Programs", "Mirrivo");
+        return Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Programs", "Mirro");
     }
 
     public static bool IsMirrivoRunning()
     {
-        return Process.GetProcessesByName("Mirrivo").Length > 0;
+        return Process.GetProcessesByName("Mirro").Length > 0 || Process.GetProcessesByName("Mirrivo").Length > 0;
     }
 
     public static void KillRunningMirrivo()
     {
         try
         {
-            var processes = Process.GetProcessesByName("Mirrivo");
-            foreach (var p in processes)
+            foreach (var procName in new[] { "Mirro", "Mirrivo" })
             {
-                try
+                var processes = Process.GetProcessesByName(procName);
+                foreach (var p in processes)
                 {
-                    p.Kill();
-                    p.WaitForExit(2000);
+                    try
+                    {
+                        p.Kill();
+                        p.WaitForExit(2000);
+                    }
+                    catch { }
                 }
-                catch { }
             }
         }
         catch { }
@@ -49,7 +52,7 @@ public static class InstallManager
     {
         await Task.Run(async () =>
         {
-            progress.Report((5, "Closing any running instances of MIRRIVO..."));
+            progress.Report((5, "Closing any running instances of Mirro..."));
             KillRunningMirrivo();
             await Task.Delay(300);
 
@@ -125,24 +128,24 @@ public static class InstallManager
             }
             catch { }
 
-            string targetExe = Path.Combine(destinationDir, "Mirrivo.exe");
+            string targetExe = Path.Combine(destinationDir, "Mirro.exe");
 
             // Create Shortcuts
             if (createDesktopShortcut)
             {
                 progress.Report((80, "Creating Desktop shortcut..."));
                 string desktopPath = Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory);
-                string desktopLnk = Path.Combine(desktopPath, "MIRRIVO.lnk");
-                CreateShortcut(desktopLnk, targetExe, destinationDir, "MIRRIVO - Ultra-Fast Android Mirroring & Dual Display");
+                string desktopLnk = Path.Combine(desktopPath, "Mirro.lnk");
+                CreateShortcut(desktopLnk, targetExe, destinationDir, "Mirro - Ultra-Fast Android Mirroring & Dual Display");
             }
 
             if (createStartMenuShortcut)
             {
                 progress.Report((85, "Adding to Start Menu..."));
-                string startMenuDir = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Programs), "MIRRIVO");
+                string startMenuDir = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Programs), "Mirro");
                 Directory.CreateDirectory(startMenuDir);
-                string startMenuLnk = Path.Combine(startMenuDir, "MIRRIVO.lnk");
-                CreateShortcut(startMenuLnk, targetExe, destinationDir, "MIRRIVO - Ultra-Fast Android Mirroring & Dual Display");
+                string startMenuLnk = Path.Combine(startMenuDir, "Mirro.lnk");
+                CreateShortcut(startMenuLnk, targetExe, destinationDir, "Mirro - Ultra-Fast Android Mirroring & Dual Display");
             }
 
             if (pinToTaskbar)
@@ -203,8 +206,8 @@ public static class InstallManager
             string taskbarDir = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), @"Microsoft\Internet Explorer\Quick Launch\User Pinned\TaskBar");
             if (Directory.Exists(taskbarDir))
             {
-                string taskbarLnk = Path.Combine(taskbarDir, "MIRRIVO.lnk");
-                CreateShortcut(taskbarLnk, targetExe, destinationDir, "MIRRIVO");
+                string taskbarLnk = Path.Combine(taskbarDir, "Mirro.lnk");
+                CreateShortcut(taskbarLnk, targetExe, destinationDir, "Mirro");
             }
 
             // 2. Shell.Application Taskbar Pin verb
@@ -238,15 +241,15 @@ public static class InstallManager
     {
         try
         {
-            using var key = Registry.CurrentUser.CreateSubKey(@"Software\Microsoft\Windows\CurrentVersion\Uninstall\Mirrivo");
+            using var key = Registry.CurrentUser.CreateSubKey(@"Software\Microsoft\Windows\CurrentVersion\Uninstall\Mirro");
             if (key == null) return;
 
             string uninstallerPath = Path.Combine(installDir, "uninstall.exe");
-            string mainExePath = Path.Combine(installDir, "Mirrivo.exe");
+            string mainExePath = Path.Combine(installDir, "Mirro.exe");
 
-            key.SetValue("DisplayName", "MIRRIVO");
+            key.SetValue("DisplayName", "Mirro");
             key.SetValue("DisplayVersion", AppVersion);
-            key.SetValue("Publisher", "MIRRIVO Team");
+            key.SetValue("Publisher", "Mirro Team");
             key.SetValue("DisplayIcon", $"{mainExePath},0");
             key.SetValue("InstallLocation", installDir);
             key.SetValue("UninstallString", $"\"{uninstallerPath}\" --uninstall");
@@ -264,6 +267,7 @@ public static class InstallManager
     {
         try
         {
+            Registry.CurrentUser.DeleteSubKeyTree(@"Software\Microsoft\Windows\CurrentVersion\Uninstall\Mirro", throwOnMissingSubKey: false);
             Registry.CurrentUser.DeleteSubKeyTree(@"Software\Microsoft\Windows\CurrentVersion\Uninstall\Mirrivo", throwOnMissingSubKey: false);
         }
         catch { }
@@ -273,14 +277,14 @@ public static class InstallManager
     {
         await Task.Run(async () =>
         {
-            progress.Report((10, "Closing running instances of MIRRIVO..."));
+            progress.Report((10, "Closing running instances of Mirro..."));
             KillRunningMirrivo();
             await Task.Delay(300);
 
             progress.Report((30, "Removing Desktop shortcut..."));
             try
             {
-                string desktopLnk = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory), "MIRRIVO.lnk");
+                string desktopLnk = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory), "Mirro.lnk");
                 if (File.Exists(desktopLnk)) File.Delete(desktopLnk);
             }
             catch { }
@@ -288,7 +292,7 @@ public static class InstallManager
             progress.Report((50, "Removing Start Menu shortcut..."));
             try
             {
-                string startMenuDir = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Programs), "MIRRIVO");
+                string startMenuDir = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Programs), "Mirro");
                 if (Directory.Exists(startMenuDir)) Directory.Delete(startMenuDir, recursive: true);
             }
             catch { }
@@ -296,7 +300,7 @@ public static class InstallManager
             progress.Report((70, "Unpinning from Taskbar..."));
             try
             {
-                string taskbarLnk = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), @"Microsoft\Internet Explorer\Quick Launch\User Pinned\TaskBar\MIRRIVO.lnk");
+                string taskbarLnk = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), @"Microsoft\Internet Explorer\Quick Launch\User Pinned\TaskBar\Mirro.lnk");
                 if (File.Exists(taskbarLnk)) File.Delete(taskbarLnk);
             }
             catch { }

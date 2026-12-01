@@ -2,7 +2,7 @@
 
   <img src="src/Mirrivo/Assets/logo.png" alt="MIRRIVO Logo" width="180" />
 
-  # MIRRIVO
+  # MIRRO
 
   **Aesthetic, Single-File Portable Android Screen Mirroring & PC Control**  
   *Ultra-low latency (sub-30ms), dual USB &amp; Wireless Wi-Fi modes, zero-dependency standalone executable.*

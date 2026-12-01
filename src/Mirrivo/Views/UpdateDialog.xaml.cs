@@ -30,7 +30,7 @@ public partial class UpdateDialog : Window
         {
             TxtHeaderTitle.Text = "Update Available";
             TxtReleaseNotes.Text = string.IsNullOrWhiteSpace(_updateInfo.ReleaseNotes)
-                ? $"A new version (v{_updateInfo.LatestVersion}) of MIRRIVO is ready to install."
+                ? $"A new version (v{_updateInfo.LatestVersion}) of Mirro is ready to install."
                 : _updateInfo.ReleaseNotes;
 
             if (_updateInfo.AssetSize > 0)
@@ -48,8 +48,8 @@ public partial class UpdateDialog : Window
         }
         else
         {
-            TxtHeaderTitle.Text = "MIRRIVO is Up to Date";
-            TxtReleaseNotes.Text = $"You are running the latest version of MIRRIVO (v{_updateInfo.CurrentVersion}). No updates are currently needed.";
+            TxtHeaderTitle.Text = "Mirro is Up to Date";
+            TxtReleaseNotes.Text = $"You are running the latest version of Mirro (v{_updateInfo.CurrentVersion}). No updates are currently needed.";
             TxtAssetSize.Text = "All features are up to date";
             BtnCancel.Visibility = Visibility.Collapsed;
             BtnAction.Content = "Close";
@@ -118,7 +118,7 @@ public partial class UpdateDialog : Window
         catch (Exception ex)
         {
             TxtProgressStatus.Text = "Update failed.";
-            MessageBox.Show($"Failed to download or apply update: {ex.Message}", "MIRRIVO OTA Update", MessageBoxButton.OK, MessageBoxImage.Warning);
+            MessageBox.Show($"Failed to download or apply update: {ex.Message}", "Mirro OTA Update", MessageBoxButton.OK, MessageBoxImage.Warning);
             _isDownloading = false;
             BtnAction.IsEnabled = true;
             PnlProgress.Visibility = Visibility.Collapsed;

@@ -479,11 +479,11 @@ public class AdbService
         long fileTotalBytes = new FileInfo(filePath).Length;
         bool isMedia = IsMediaFile(filePath);
 
-        // Videos/Images -> /sdcard/DCIM/Mirrivo Shared/
+        // Videos/Images -> /sdcard/DCIM/Mirro Shared/
         // APKs & all other files -> /sdcard/Download/
-        string targetDir = isMedia ? "/sdcard/DCIM/Mirrivo Shared/" : "/sdcard/Download/";
+        string targetDir = isMedia ? "/sdcard/DCIM/Mirro Shared/" : "/sdcard/Download/";
         string targetRemotePath = targetDir + fileName;
-        string destLabel = isMedia ? "DCIM/Mirrivo Shared" : "Downloads";
+        string destLabel = isMedia ? "DCIM/Mirro Shared" : "Downloads";
 
         Log($"Sharing '{fileName}' to {destLabel}...", LogLevel.Command);
 
@@ -601,11 +601,11 @@ public class AdbService
         string timestamp = DateTime.Now.ToString("yyyyMMdd_HHmmss");
         string localPath = Path.Combine(
             Environment.GetFolderPath(Environment.SpecialFolder.MyPictures),
-            $"MIRRIVO_Screenshot_{timestamp}.png"
+            $"Mirro_Screenshot_{timestamp}.png"
         );
 
         Log($"Capturing screenshot from {serial}...", LogLevel.Command);
-        string phoneTemp = $"/sdcard/mirrivo_screen_{timestamp}.png";
+        string phoneTemp = $"/sdcard/mirro_screen_{timestamp}.png";
 
         await RunAdbCommandAsync($"-s {serial} shell screencap -p {phoneTemp}");
         var (code, _, err) = await RunAdbCommandAsync($"-s {serial} pull {phoneTemp} \"{localPath}\"");
