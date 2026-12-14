@@ -171,9 +171,11 @@
                 </Grid.ColumnDefinitions>
 
                 <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                    <Border Width="38" Height="38" CornerRadius="10" ClipToBounds="True" Background="#F2F2F7" Margin="0,0,12,0">
-                        <Image Source="Assets/app_icon.png" RenderOptions.BitmapScalingMode="HighQuality" />
-                    </Border>
+                    <Image Source="Assets/app_icon.png"
+                           Width="38" Height="38"
+                           Stretch="Uniform"
+                           Margin="0,0,12,0"
+                           RenderOptions.BitmapScalingMode="HighQuality" />
                     <StackPanel VerticalAlignment="Center">
                         <StackPanel Orientation="Horizontal">
                             <TextBlock Text="MIRRO" FontWeight="Bold" FontSize="15" Foreground="#1D1D1F" />
