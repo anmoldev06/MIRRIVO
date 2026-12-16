@@ -10,12 +10,12 @@
   [![Platform](https://img.shields.io/badge/Platform-Windows%2010%20%7C%2011%20(x64)-black?style=for-the-badge&logo=windows)](https://github.com)
   [![Framework](https://img.shields.io/badge/.NET-10.0%20WPF-512BD4?style=for-the-badge&logo=dotnet)](https://dotnet.microsoft.com)
   [![Engine](https://img.shields.io/badge/Engine-Scrcpy%205.0%20%2B%20ADB-0070F3?style=for-the-badge)](https://github.com/Genymobile/scrcpy)
-  [![Design](https://img.shields.io/badge/Design-Apple%20Liquid%20Glass-0071E3?style=for-the-badge)](https://github.com/anmoldev06/MIRRIVO)
+  [![Design](https://img.shields.io/badge/Design-Apple%20Liquid%20Glass-0071E3?style=for-the-badge)](https://github.com/anmoldev06/MIRRO)
   [![License](https://img.shields.io/badge/License-MIT-10B981?style=for-the-badge)](LICENSE)
 
   <br />
 
-  [**Download Latest Release**](https://github.com/anmoldev06/MIRRIVO/releases) • [**Features**](#-features) • [**Quick Start**](#-quick-start) • [**Controls**](#-controls--shortcuts) • [**Architecture**](#-architecture--tech-stack)
+  [**Download Latest Release**](https://github.com/anmoldev06/MIRRO/releases) • [**Features**](#-features) • [**Quick Start**](#-quick-start) • [**Controls**](#-controls--shortcuts) • [**Architecture**](#-architecture--tech-stack)
 
 </div>
 
@@ -63,7 +63,7 @@ Designed with **Apple Liquid Glass Light** aesthetics: crisp pearl surfaces (`#F
 ## 🚀 Quick Start
 
 ### 1. Download
-Grab the latest portable executable or Windows installer from the [Releases](https://github.com/anmoldev06/MIRRIVO/releases) page:
+Grab the latest portable executable or Windows installer from the [Releases](https://github.com/anmoldev06/MIRRO/releases) page:
 * **`Mirro.exe`** (Self-Contained Portable — runs on any Windows 10/11 PC).
 * **`MirroSetup.exe`** (Windows Installer with Desktop shortcut & Taskbar pin options).
 
@@ -146,8 +146,8 @@ MIRRO/
 ### Build Steps
 ```bash
 # Clone the repository
-git clone https://github.com/anmoldev06/MIRRIVO.git
-cd MIRRIVO
+git clone https://github.com/anmoldev06/MIRRO.git
+cd MIRRO
 
 # Build the project
 dotnet build src/Mirrivo/Mirrivo.csproj -c Release

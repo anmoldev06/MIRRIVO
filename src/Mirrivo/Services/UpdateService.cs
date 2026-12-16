@@ -29,7 +29,7 @@ public class UpdateService
 
     public const string CurrentVersionString = "1.0.4";
     public static readonly Version CurrentVersion = new(1, 0, 4);
-    public const string GitHubRepo = "anmoldev06/MIRRIVO";
+    public const string GitHubRepo = "anmoldev06/MIRRO";
 
     private readonly HttpClient _httpClient;
 

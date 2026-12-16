@@ -257,8 +257,8 @@ public static class InstallManager
             key.SetValue("EstimatedSize", 240000, RegistryValueKind.DWord);
             key.SetValue("NoModify", 1, RegistryValueKind.DWord);
             key.SetValue("NoRepair", 1, RegistryValueKind.DWord);
-            key.SetValue("HelpLink", "https://github.com/anmoldev06/MIRRIVO");
-            key.SetValue("URLInfoAbout", "https://github.com/anmoldev06/MIRRIVO");
+            key.SetValue("HelpLink", "https://github.com/anmoldev06/MIRRO");
+            key.SetValue("URLInfoAbout", "https://github.com/anmoldev06/MIRRO");
         }
         catch { }
     }
