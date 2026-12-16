@@ -1,12 +1,12 @@
-# AGENTS.md — MIRRIVO Architecture & Development Guide
+# AGENTS.md — MIRRO Architecture & Development Guide
 
-Welcome to the **MIRRIVO** repository. This document serves as the primary system blueprint and development handbook for AI agents and human contributors working on this codebase.
+Welcome to the **MIRRO** repository. This document serves as the primary system blueprint and development handbook for AI agents and human contributors working on this codebase.
 
 ---
 
 ## 📌 Project Overview
 
-**MIRRIVO** is an ultra-modern, low-latency (<30ms) Android screen control, mirroring, and multi-display desktop application for **Windows 10 and 11 (x64)**.
+**MIRRO** is an ultra-modern, low-latency (<30ms) Android screen control, mirroring, and multi-display desktop application for **Windows 10 and 11 (x64)**.
 
 * **Framework:** .NET 10.0 (WPF, C# 13)
 * **Architecture:** MVVM using `CommunityToolkit.Mvvm`
@@ -53,9 +53,9 @@ MIRRIVO/
 │       └── Mirrivo.Installer.csproj
 │
 └── release/                      # Distributable release builds (ignored in git)
-    ├── Mirrivo.exe               # Standalone self-contained portable executable (~177 MB)
-    ├── MirrivoSetup.exe          # Official Windows setup installer (~232 MB)
-    └── Mirrivo-v1.0.3-win-x64.zip# Standalone distribution zip archive (~81 MB)
+    ├── Mirro.exe                 # Standalone self-contained portable executable (~177 MB)
+    ├── MirroSetup.exe            # Official Windows setup installer (~232 MB)
+    └── Mirro-v1.0.4-win-x64.zip  # Standalone distribution zip archive (~81 MB)
 ```
 
 ---
@@ -90,13 +90,13 @@ MIRRIVO/
 * **Per-Monitor V2 DPI Awareness:** Handled in `app.manifest` so Windows DWM never blurs windows on 125%, 150%, or 175% high-DPI laptop displays.
 
 ### 4. Setup Installer (`Mirrivo.Installer`)
-* **Zero-UAC User Install:** Installs to `%LocalAppData%\Programs\Mirrivo` by default (standard for VS Code, Discord, Telegram).
+* **Zero-UAC User Install:** Installs to `%LocalAppData%\Programs\Mirro` by default (standard for VS Code, Discord, Telegram).
 * **Options Supported:**
   * Desktop shortcut (`WScript.Shell` COM script).
   * Windows Taskbar pinning (`Shell.Application` pin verb and Quick Launch user pinned directory).
   * Start Menu program group.
-  * Windows Registry Uninstaller registration (`HKCU\Software\Microsoft\Windows\CurrentVersion\Uninstall\Mirrivo`).
-  * Built-in uninstaller mode (`MirrivoSetup.exe --uninstall`).
+  * Windows Registry Uninstaller registration (`HKCU\Software\Microsoft\Windows\CurrentVersion\Uninstall\Mirro`).
+  * Built-in uninstaller mode (`MirroSetup.exe --uninstall`).
 
 ---
 
@@ -117,10 +117,10 @@ dotnet build src/Mirrivo/Mirrivo.csproj -c Debug
 dotnet publish src/Mirrivo/Mirrivo.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -o release/publish
 
 # Copy single executable
-Copy-Item "release/publish/Mirrivo.exe" "release/Mirrivo.exe" -Force
+Copy-Item "release/publish/Mirro.exe" "release/Mirro.exe" -Force
 
 # Create portable distribution zip
-Compress-Archive -Path "release/publish/*" -DestinationPath "release/Mirrivo-v1.0.3-win-x64.zip" -Force
+Compress-Archive -Path "release/publish/*" -DestinationPath "release/Mirro-v1.0.4-win-x64.zip" -Force
 ```
 
 ### 3. Build & Publish Standalone Installer (Release)
@@ -132,7 +132,7 @@ Compress-Archive -Path "release/publish/*" -DestinationPath "release/payload.zip
 dotnet publish src/Mirrivo.Installer/Mirrivo.Installer.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -o release/setup_publish
 
 # Copy installer executable
-Copy-Item "release/setup_publish/Mirrivo.Installer.exe" "release/MirrivoSetup.exe" -Force
+Copy-Item "release/setup_publish/MirroSetup.exe" "release/MirroSetup.exe" -Force
 
 # Clean temporary build folders
 Remove-Item -Path "release/setup_publish", "release/payload.zip" -Recurse -Force -ErrorAction SilentlyContinue
@@ -140,7 +140,7 @@ Remove-Item -Path "release/setup_publish", "release/payload.zip" -Recurse -Force
 
 ### 4. GitHub Release Update
 ```powershell
-gh release upload v1.0.3 "release/Mirrivo.exe" "release/MirrivoSetup.exe" "release/Mirrivo-v1.0.3-win-x64.zip" --clobber
+gh release upload v1.0.4 "release/Mirro.exe" "release/MirroSetup.exe" "release/Mirro-v1.0.4-win-x64.zip" --clobber
 ```
 
 ---
