@@ -10,7 +10,6 @@
   [![Platform](https://img.shields.io/badge/Platform-Windows%2010%20%7C%2011%20(x64)-black?style=for-the-badge&logo=windows)](https://github.com)
   [![Framework](https://img.shields.io/badge/.NET-10.0%20WPF-512BD4?style=for-the-badge&logo=dotnet)](https://dotnet.microsoft.com)
   [![Engine](https://img.shields.io/badge/Engine-Scrcpy%205.0%20%2B%20ADB-0070F3?style=for-the-badge)](https://github.com/Genymobile/scrcpy)
-  [![Design](https://img.shields.io/badge/Design-Apple%20Liquid%20Glass-0071E3?style=for-the-badge)](https://github.com/anmoldev06/MIRRO)
   [![License](https://img.shields.io/badge/License-MIT-10B981?style=for-the-badge)](LICENSE)
 
   <br />
@@ -25,7 +24,7 @@
 
 **MIRRO** is an ultra-modern, zero-installation desktop application built for developers, power users, and gamers who need seamless Android phone screen mirroring, independent Dual Ghost Display app launching, and full PC mouse/keyboard control over both **USB Cable** and **Wireless Wi-Fi (ADB)**.
 
-Designed with **Apple Liquid Glass Light** aesthetics: crisp pearl surfaces (`#FFFFFF` / `#F0F0F5`), subtle 1px hairline borders (`#D8D8DF`), resolution-independent vector SVG icons, and Per-Monitor V2 DPI sharpness.
+Designed with clean light UI aesthetics: crisp pearl surfaces (`#FFFFFF` / `#F0F0F5`), subtle 1px hairline borders (`#D8D8DF`), resolution-independent vector SVG icons, and Per-Monitor V2 DPI sharpness.
 
 ---
 
@@ -120,7 +119,7 @@ MIRRO/
 │   │   ├── Engine/            # Embedded Scrcpy v5.0.1 + ADB Binaries
 │   │   ├── Models/            # DeviceItem, AppItem, StreamConfig, LogEntry
 │   │   ├── Services/          # AdbService, MirrorService, AppIconService, UpdateService
-│   │   ├── Styles/            # Apple Liquid Glass & Geist Theme Tokens
+│   │   ├── Styles/            # Theme Tokens & Controls
 │   │   ├── ViewModels/        # MainViewModel (MVVM CommunityToolkit)
 │   │   └── Views/             # MainWindow, FloatingMiniBar, UpdateDialog, WirelessConnectDialog
 │   └── Mirrivo.Installer/     # Windows Setup Installer (outputs MirroSetup.exe)
