@@ -62,8 +62,7 @@ Designed with clean light UI aesthetics: crisp pearl surfaces (`#FFFFFF` / `#F0F
 ## 🚀 Quick Start
 
 ### 1. Download
-Grab the latest portable executable or Windows installer from the [Releases](https://github.com/anmoldev06/MIRRO/releases) page:
-* **`Mirro.exe`** (Self-Contained Portable — runs on any Windows 10/11 PC).
+Grab the latest Windows installer from the [Releases](https://github.com/anmoldev06/MIRRO/releases) page:
 * **`MirroSetup.exe`** (Windows Installer with Desktop shortcut & Taskbar pin options).
 
 ### 2. Enable USB Debugging on Your Android Phone

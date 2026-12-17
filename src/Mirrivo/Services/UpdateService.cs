@@ -146,9 +146,12 @@ public class UpdateService
         string currentExe = Environment.ProcessPath ?? Process.GetCurrentProcess().MainModule?.FileName
             ?? Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Mirro.exe");
 
+        bool isInstaller = downloadUrl.Contains("Setup", StringComparison.OrdinalIgnoreCase) ||
+                           downloadUrl.Contains("Installer", StringComparison.OrdinalIgnoreCase);
+
         string updateDir = Path.Combine(Path.GetTempPath(), "Mirro_Update");
         Directory.CreateDirectory(updateDir);
-        string tempExe = Path.Combine(updateDir, "Mirro_New.exe");
+        string tempExe = Path.Combine(updateDir, isInstaller ? "MirroSetup_Update.exe" : "Mirro_New.exe");
         string updaterBat = Path.Combine(updateDir, "updater.bat");
 
         // 1. Download file with progress reporting
@@ -177,9 +180,20 @@ public class UpdateService
             }
         }
 
-        // 2. Generate self-replacing updater batch script
-        int currentPid = Process.GetCurrentProcess().Id;
-        string batContent = $@"@echo off
+        if (isInstaller)
+        {
+            Process.Start(new ProcessStartInfo
+            {
+                FileName = tempExe,
+                UseShellExecute = true,
+                WorkingDirectory = updateDir
+            });
+        }
+        else
+        {
+            // 2. Generate self-replacing updater batch script
+            int currentPid = Process.GetCurrentProcess().Id;
+            string batContent = $@"@echo off
 chcp 65001 > nul
 title Mirro OTA Updater
 echo Updating Mirro to the latest version...
@@ -209,19 +223,20 @@ echo ""{tempExe}""
 pause
 exit
 ";
-        await File.WriteAllTextAsync(updaterBat, batContent, ct);
+            await File.WriteAllTextAsync(updaterBat, batContent, ct);
 
-        // 3. Launch updater.bat detached and shutdown current app
-        var psi = new ProcessStartInfo
-        {
-            FileName = updaterBat,
-            UseShellExecute = true,
-            CreateNoWindow = true,
-            WindowStyle = ProcessWindowStyle.Hidden,
-            WorkingDirectory = updateDir
-        };
+            // 3. Launch updater.bat detached and shutdown current app
+            var psi = new ProcessStartInfo
+            {
+                FileName = updaterBat,
+                UseShellExecute = true,
+                CreateNoWindow = true,
+                WindowStyle = ProcessWindowStyle.Hidden,
+                WorkingDirectory = updateDir
+            };
 
-        Process.Start(psi);
+            Process.Start(psi);
+        }
 
         // 4. Shutdown WPF app
         Application.Current.Dispatcher.Invoke(() =>
